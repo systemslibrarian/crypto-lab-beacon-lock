@@ -19,7 +19,7 @@ export function mountOutage(host: HTMLElement): void {
   const section = panel(
     'outage',
     'What if the beacon dies?',
-    'The honest failure mode, demonstrated rather than disclaimed. Stop the beacon and every ciphertext waiting on a later round becomes permanently unopenable.',
+    'Stop the simulated beacon to see which ciphertexts are still waiting for a signature. A temporary outage delays release. A permanent halt leaves those ciphertexts stranded.',
   )
 
   const haltBtn = button('Halt the beacon now', () => {
@@ -33,7 +33,7 @@ export function mountOutage(host: HTMLElement): void {
   add(
     section,
     el('p', {
-      text: 'The decryption key for round n is the beacon’s signature on round n. If the beacon stops at round m, then for every ciphertext locked to a round after m, that signature is never produced by anyone. The mask it would have reconstructed cannot be reached any other way — that is what the security of the scheme means, and security does not switch off because the failure is now yours.',
+      text: 'The decryption key for round n is the beacon’s signature on round n. While the beacon is halted, it publishes no later signatures. If it never resumes and the trust and cryptographic assumptions hold, ciphertexts for those later rounds remain locked.',
     }),
     el('div', { class: 'controls' }, haltBtn),
     stats,
@@ -47,7 +47,7 @@ export function mountOutage(host: HTMLElement): void {
         [
           'No work for anybody — no electricity, no ASIC race, no melted GPU.',
           'The unlock instant is a wall-clock time you can print on an invitation, not an estimate that depends on who is opening it.',
-          'A thousand recipients all open at the same moment, from one 48-byte publication.',
+          'A single 48-byte signature lets all recipients open ciphertexts for that round once they receive it.',
           'Nobody can buy their way in early.',
         ],
         'ok',
@@ -57,7 +57,7 @@ export function mountOutage(host: HTMLElement): void {
         [
           'A liveness assumption: the beacon must still be running when the round arrives.',
           'A trust assumption: the operators must not sign a future round early and privately.',
-          'The failure is total rather than graceful — a dead beacon means the plaintext is gone, not delayed.',
+          'If the beacon never publishes the target signature, the normal decryption path stays unavailable.',
           'You inherit the beacon’s governance, jurisdiction and funding as part of your threat model.',
         ],
         'alarm',
@@ -131,14 +131,14 @@ export function mountOutage(host: HTMLElement): void {
       out,
       verdict(
         'alarm',
-        `${stranded.length} ciphertext${stranded.length === 1 ? '' : 's'} permanently locked`,
+        `${stranded.length} ciphertext${stranded.length === 1 ? '' : 's'} waiting for the beacon`,
         `the beacon stopped at round ${state.haltedAtRound ?? state.round}`,
       ),
     )
     const list = el('ul', { class: 'rules', role: 'list' })
     for (const item of stranded) {
       list.appendChild(
-        el('li', { role: 'listitem' }, `${item.label} — needed round ${item.targetRound}, which will never be signed.`),
+        el('li', { role: 'listitem' }, `${item.label} — needed round ${item.targetRound}, which is still unpublished.`),
       )
     }
     add(
@@ -146,7 +146,7 @@ export function mountOutage(host: HTMLElement): void {
       list,
       el('p', {
         class: 'note',
-        text: 'Restarting the beacon here would rescue them, because this beacon is a timer you own. That button is the one thing on this page with no real-world counterpart.',
+        text: 'Restart this browser simulation to resume publishing rounds. In a real outage, enough operators must return to service and produce the target signature before recipients can open their ciphertexts.',
       }),
     )
   }

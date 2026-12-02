@@ -321,7 +321,7 @@ const STEPS: readonly Step[] = [
         hexBlock(toHex(run.signature.toBytes()), 'The beacon’s signature for the target round'),
         el('p', {
           class: 'note',
-          text: 'The beacon did not know this ciphertext existed. It signs the round for everybody, once, and every ciphertext addressed to that round becomes openable at the same instant.',
+          text: 'The beacon did not know this ciphertext existed. One round signature lets each recipient open ciphertexts addressed to that round once they receive it.',
         }),
       )
     },

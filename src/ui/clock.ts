@@ -97,7 +97,7 @@ export function mountClock(host: HTMLElement): void {
     el('div', { class: 'controls' }, runBtn, ffBtn, haltBtn, speed.wrap, scheme.wrap),
     el('p', {
       class: 'note',
-      text: 'Fast-forward exists because on this page you own the beacon’s secret. On drand, the only way to reach round n + 10 is to wait 30 seconds.',
+      text: 'Fast-forward is a control for the browser simulation. Ten quicknet rounds are scheduled 30 seconds apart. Publication and network delivery can add delay.',
     }),
   )
 
@@ -128,7 +128,7 @@ export function mountClock(host: HTMLElement): void {
     section,
     honesty(
       'The real quicknet chain is signed by a threshold key split across the League of Entropy — around twenty independent organisations, no one of which can produce a round alone. This page holds one scalar in one tab. The signatures have the same shape and verify the same way; what is missing is the distributed trust that makes them hard to forge. ',
-      'The known-answer tests in this repo close that gap from the other side: they verify four signatures the real network actually published, against the real quicknet group public key.',
+      'The known-answer tests check signature verification against four published rounds and the real quicknet group key. They check the signature format and equation. The distributed signing process is outside this browser model.',
     ),
     expert(
       'Why unchained was a prerequisite for timelock',
@@ -196,26 +196,42 @@ export function mountClock(host: HTMLElement): void {
     }
   }
 
+  const roundRows = new Map<number, { item: HTMLLIElement; verify: HTMLButtonElement }>()
+  let renderedEpoch = state.chainEpoch
+
   function renderRounds(): void {
-    clear(roundsList)
+    if (renderedEpoch !== state.chainEpoch) {
+      clear(roundsList)
+      roundRows.clear()
+      renderedEpoch = state.chainEpoch
+    }
     const recent = state.beacon.recent(6)
     if (recent.length === 0) {
-      roundsList.appendChild(el('li', { role: 'listitem', class: 'note' }, 'No rounds published yet.'))
+      if (!roundsList.firstChild) {
+        roundsList.appendChild(el('li', { role: 'listitem', class: 'note' }, 'No rounds published yet.'))
+      }
       return
     }
-    for (const round of recent) {
+    if (roundRows.size === 0) clear(roundsList)
+    const visibleRounds = new Set(recent.map((round) => round.round))
+    let focusExpired = false
+    for (const [number, row] of roundRows) {
+      if (visibleRounds.has(number)) continue
+      focusExpired ||= row.verify === document.activeElement
+      row.item.remove()
+      roundRows.delete(number)
+    }
+    for (const round of recent.slice().reverse()) {
+      if (roundRows.has(round.round)) continue
       const item = el('li', { class: 'rounditem', role: 'listitem' })
+      const verify = button('Verify', () => showVerification(round.round), 'btn-small btn-quiet')
       add(
         item,
         el(
           'div',
           { class: 'rounditem-head' },
           el('span', { class: 'rounditem-number', text: `round ${round.round}` }),
-          button(
-            'Verify',
-            () => showVerification(round.round),
-            'btn-small btn-quiet',
-          ),
+          verify,
         ),
         el(
           'div',
@@ -226,7 +242,12 @@ export function mountClock(host: HTMLElement): void {
           el('code', { class: 'rounditem-hex', text: elide(toHex(round.signature.toBytes()), 24, 12) }),
         ),
       )
-      roundsList.appendChild(item)
+      roundsList.prepend(item)
+      roundRows.set(round.round, { item, verify })
+    }
+    if (focusExpired) {
+      const oldest = recent.at(-1)
+      if (oldest) roundRows.get(oldest.round)?.verify.focus({ preventScroll: true })
     }
   }
 

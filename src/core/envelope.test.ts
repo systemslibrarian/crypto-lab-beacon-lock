@@ -13,7 +13,7 @@ describe('AES-256-GCM envelope', () => {
 
   it('round-trips non-ASCII and empty payloads', async () => {
     const key = randomKey()
-    for (const text of ['', '⏳', 'ünïcödé — 日本語 — 🎲']) {
+    for (const text of ['', '⏳', 'ünïcödé — 日本語 — 🎲', '\uFEFFlibrary notice']) {
       expect(await open(key, await seal(key, text, AAD), AAD)).toBe(text)
     }
   })

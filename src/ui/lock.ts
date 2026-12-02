@@ -42,7 +42,7 @@ export function mountLock(host: HTMLElement): void {
   const section = panel(
     'lock',
     'Lock a secret to a future round',
-    'Write something, choose how far ahead to lock it, and try to open it early. The refusal you get back is real: it comes from the same decryptor that will succeed later, given the same ciphertext and a different 48 bytes.',
+    'Write something, choose how far ahead to lock it, and try to open it early. An ordinary open waits for the target signature. You can also test what happens when the decryptor receives a valid signature for a different round.',
   )
 
   const message = el('textarea', {
@@ -192,50 +192,44 @@ export function mountLock(host: HTMLElement): void {
     }
   }
 
+  const cards = new Map<string, ReturnType<typeof renderItem>>()
+
   function renderVault(): void {
-    clear(vault)
     vaultEmpty.hidden = state.items.length > 0
-    for (const item of state.items) vault.appendChild(renderItem(item))
+    if (state.items.length === 0) {
+      cards.clear()
+      clear(vault)
+      return
+    }
+    for (const item of state.items) {
+      let view = cards.get(item.id)
+      if (!view) {
+        view = renderItem(item)
+        cards.set(item.id, view)
+        vault.prepend(view.card)
+      }
+      view.update()
+    }
   }
 
-  function renderItem(item: LockedItem): HTMLElement {
-    const remaining = item.targetRound - state.round
+  function renderItem(item: LockedItem) {
     const span = Math.max(1, item.targetRound - item.lockedAtRound)
-    const elapsed = Math.max(0, Math.min(span, state.round - item.lockedAtRound))
-    const reached = state.round >= item.targetRound
-    const stranded = state.beacon.isHalted && !reached
-
-    const card = el('article', {
-      class: `vault-item ${item.opened !== null ? 'is-open' : stranded ? 'is-stranded' : reached ? 'is-ready' : 'is-locked'}`,
-    })
+    const card = el('article', { class: 'vault-item' })
     const result = liveRegion(`Result for ${item.label}`)
+    const badge = el('span', { class: 'vault-badge' })
+    const progress = meter(`Round ${item.lockedAtRound} → ${item.targetRound}`, span)
 
     const head = el(
       'header',
       { class: 'vault-head' },
       el('h4', { class: 'vault-title', text: item.label }),
-      el('span', {
-        class: 'vault-badge',
-        text:
-          item.opened !== null
-            ? 'open'
-            : stranded
-              ? 'stranded'
-              : reached
-                ? 'ready'
-                : `${remaining} round${remaining === 1 ? '' : 's'} to go`,
-      }),
+      badge,
     )
 
     add(
       card,
       head,
-      meter(
-        `Round ${item.lockedAtRound} → ${item.targetRound}`,
-        elapsed,
-        span,
-        reached ? `reached at round ${item.targetRound}` : `now at round ${state.round}`,
-      ),
+      progress.root,
       statRow(
         stat('Target round', String(item.targetRound)),
         stat('Identity', `SHA-256(${item.targetRound})`),
@@ -249,101 +243,106 @@ export function mountLock(host: HTMLElement): void {
       ),
     )
 
-    if (item.opened !== null) {
-      add(
-        card,
-        verdict('ok', 'Opened', `with the beacon’s round-${item.targetRound} signature`),
-        el('blockquote', { class: 'plaintext', text: item.opened }),
-      )
-    } else {
-      const openBtn = button(
-        `Open with round ${item.targetRound}`,
-        () => void run(() => state.tryOpen(item)),
-        'btn-small',
-      )
-      const forceBtn = button(
-        'Force it with the latest signature',
-        () => void forceLatest(),
-        'btn-small btn-quiet',
-      )
-      forceBtn.title = 'Feed a genuine beacon signature for a different round to the real decryptor'
+    const openBtn = button(
+      `Open with round ${item.targetRound}`,
+      () => void run(() => state.tryOpen(item)),
+      'btn-small',
+    )
+    const forceBtn = button(
+      'Force it with the latest signature',
+      () => void forceLatest(),
+      'btn-small btn-quiet',
+    )
+    forceBtn.title = 'Feed the latest genuine beacon signature to the decryptor'
+    const actions = el('div', { class: 'vault-actions' }, openBtn, forceBtn)
+    add(card, actions, result)
+
+    function update(): void {
+      const remaining = item.targetRound - state.round
+      const reached = remaining <= 0
+      const stranded = state.beacon.isHalted && !reached
+      const opened = item.opened !== null
+      card.className = `vault-item ${opened ? 'is-open' : stranded ? 'is-stranded' : reached ? 'is-ready' : 'is-locked'}`
+      badge.textContent = opened ? 'open' : stranded ? 'stranded' : reached ? 'ready' : `${remaining} round${remaining === 1 ? '' : 's'} to go`
+      progress.update(state.round - item.lockedAtRound, reached ? `reached at round ${item.targetRound}` : `now at round ${state.round}`)
       forceBtn.disabled = state.round < 1
-      add(card, el('div', { class: 'vault-actions' }, openBtn, forceBtn), result)
-
-      async function run(fn: () => Promise<OpenOutcome>): Promise<void> {
-        report(await fn())
-      }
-
-      async function forceLatest(): Promise<void> {
-        const latest = state.beacon.at(state.round)
-        if (!latest) {
-          report({ status: 'stranded' })
-          return
-        }
-        const outcome = await state.openWith(item, latest.signature)
+      if (item.opened !== null && actions.isConnected) {
+        const hadFocus = actions.contains(document.activeElement)
+        actions.remove()
+        const openedVerdict = verdict('ok', 'Opened', `with the beacon’s round-${item.targetRound} signature`)
+        openedVerdict.tabIndex = -1
         clear(result)
-        if (outcome.status === 'rejected') {
-          add(
-            result,
-            verdict(
-              'ok',
-              'Rejected — as it should be',
-              `round ${state.round}’s signature is real, and it is not round ${item.targetRound}’s`,
-            ),
-            el('p', {
-              class: 'note',
-              text: 'The decryptor recomputed r from what it recovered and rebuilt U = r·G₂. It did not match the U in the ciphertext, so it returned nothing rather than a plausible-looking 32 bytes.',
-            }),
-          )
-        } else if (outcome.status === 'opened') {
-          // Only reachable when the latest round IS the target round. The
-          // state change already re-rendered this card in its opened form.
-          add(result, verdict('ok', 'Opened', 'the latest round is the target round'))
-        } else {
-          report(outcome)
-        }
-      }
-
-      function report(outcome: OpenOutcome): void {
-        clear(result)
-        switch (outcome.status) {
-          case 'opened':
-            // The card has already been re-rendered in its opened form by the
-            // state notification; this line is for the live region.
-            add(result, verdict('ok', 'Opened', 'the beacon published the round'))
-            break
-          case 'too-early':
-            add(
-              result,
-              verdict(
-                'locked',
-                'Nothing to decrypt with',
-                `the beacon is at round ${state.round}; round ${item.targetRound} is ${outcome.roundsRemaining} away`,
-              ),
-              el('p', {
-                class: 'note',
-                text: 'This is not a rejected attempt. The key material for that round has not been created by anyone, anywhere, yet.',
-              }),
-            )
-            break
-          case 'stranded':
-            add(
-              result,
-              verdict(
-                'alarm',
-                'Stranded',
-                'the beacon has halted before reaching this round — see the outage exhibit',
-              ),
-            )
-            break
-          case 'rejected':
-            add(result, verdict('alarm', 'Rejected', outcome.reason))
-            break
-        }
+        add(result, openedVerdict, el('blockquote', { class: 'plaintext', text: item.opened }))
+        if (hadFocus) openedVerdict.focus({ preventScroll: true })
       }
     }
 
-    return card
+    async function run(fn: () => Promise<OpenOutcome>): Promise<void> {
+      report(await fn())
+    }
+
+    async function forceLatest(): Promise<void> {
+      const latest = state.beacon.at(state.round)
+      if (!latest) {
+        report({ status: 'stranded' })
+        return
+      }
+      const outcome = await state.openWith(item, latest.signature)
+      if (!result.isConnected || item.opened !== null || outcome.status === 'opened') return
+      clear(result)
+      if (outcome.status === 'rejected') {
+        add(
+          result,
+          verdict(
+            'ok',
+            'Rejected — as it should be',
+            `round ${latest.round}’s signature is real, and it is not round ${item.targetRound}’s`,
+          ),
+          el('p', {
+            class: 'note',
+            text: 'The decryptor recomputed r from what it recovered and rebuilt U = r·G₂. It did not match the U in the ciphertext, so it returned nothing rather than a plausible-looking 32 bytes.',
+          }),
+        )
+      } else {
+        report(outcome)
+      }
+    }
+
+    function report(outcome: OpenOutcome): void {
+      if (!result.isConnected || item.opened !== null || outcome.status === 'opened') return
+      clear(result)
+      switch (outcome.status) {
+        case 'too-early':
+          add(
+            result,
+            verdict(
+              'locked',
+              'Nothing to decrypt with',
+              `at round ${item.targetRound - outcome.roundsRemaining}, round ${item.targetRound} was ${outcome.roundsRemaining} away`,
+            ),
+            el('p', {
+              class: 'note',
+              text: 'The simulated beacon had not published the target signature, so the ordinary open did not attempt decryption. Early signing by a threshold of operators would break the timing assumption on a real network.',
+            }),
+          )
+          break
+        case 'stranded':
+          add(
+            result,
+            verdict(
+              'alarm',
+              'Stranded',
+              'the beacon has halted before reaching this round — see the outage exhibit',
+            ),
+          )
+          break
+        case 'rejected':
+          add(result, verdict('alarm', 'Rejected', outcome.reason))
+          break
+      }
+    }
+
+    return { card, update }
   }
 
   state.subscribe(() => {

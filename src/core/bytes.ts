@@ -28,7 +28,7 @@ export function utf8(s: string): Uint8Array {
 }
 
 export function fromUtf8(bytes: Uint8Array): string {
-  return new TextDecoder().decode(bytes)
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes)
 }
 
 export function concat(...parts: Uint8Array[]): Uint8Array {

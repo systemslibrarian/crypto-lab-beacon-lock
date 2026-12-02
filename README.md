@@ -99,7 +99,7 @@ constant-time, and no key material on the page should protect anything you care 
    fall in exact proportion; the beacon line is flat. A table carries the axes a chart cannot:
    work burned across *N* interested parties, and the cost of checking someone else's answer.
 6. **What if the beacon dies?** — halt the beacon and the ciphertexts you locked upstairs become
-   permanently unopenable, listed by name. Not "computationally infeasible" — absent.
+   unopenable while the required signatures are missing, and the exhibit lists them by name. It also lets you restart the simulated beacon.
 7. **Break it yourself** — nine attacks against the same `decrypt()` the rest of the page uses:
    a genuine wrong-round signature, a forged G1 point, the identity element, single bit flips in
    V and W, a substituted U, a relabelled round, an edited AEAD payload, and the beacon operator
@@ -124,7 +124,7 @@ constant-time, and no key material on the page should protect anything you care 
 
 **Do NOT use it when:**
 
-- **You cannot accept a liveness dependency.** If the beacon stops, your plaintext is gone. Use a
+- **You cannot accept a liveness dependency.** If the beacon never publishes the target signature, recipients cannot use the normal decryption path. Use a
   time-lock puzzle or a VDF, where enough electricity always eventually wins.
 - **Your horizon is decades.** This is a bet on both BLS12-381 and an organisation, for the whole
   period. It is also not post-quantum: a large quantum computer recovers the beacon's secret from
@@ -158,7 +158,7 @@ Everything runs in the browser. No backend, no network requests, no key material
 
 | Failure | What happens here |
 |---|---|
-| **Beacon stops** | Every ciphertext past the last published round is permanently unopenable. Exhibit 6 does this to your own ciphertexts and lists them. |
+| **Beacon stops** | Ciphertexts for later rounds remain locked while their signatures are unavailable. Exhibit 6 lists them and lets you restart the simulated beacon. |
 | **Operator signs early** | The ciphertext opens whenever they like, and nobody can tell. This is the one attack in exhibit 7 that succeeds; it renders as an alarm because the system did not hold. |
 | **Wrong round's signature** | The FO check recomputes `r` from what it recovered, rebuilds `r·G₂`, and finds it is not `U`. Rejected, not guessed at. |
 | **Any bit flipped in V or W** | `r = H₃(σ, M)` covers both, so a flipped bit invalidates the ciphertext instead of malleating the plaintext. |

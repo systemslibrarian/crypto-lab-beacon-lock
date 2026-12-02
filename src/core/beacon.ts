@@ -142,8 +142,8 @@ export function timeOfRound(params: BeaconParams, round: number): number {
  *
  * `halt()` models the failure the brief asks us to show honestly: if the
  * League of Entropy stops producing rounds, every ciphertext locked to a round
- * beyond the last one published is unopenable. Not "hard to open" — unopenable,
- * because the decryption key is a signature that now will never exist.
+ * beyond the last one published must wait for a signature. If the beacon never
+ * resumes, those signatures are never published.
  */
 export class SimulatedBeacon {
   readonly params: BeaconParams

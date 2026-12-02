@@ -4,7 +4,7 @@
  *
  * The a11y spec next door proves the page is perceivable. It never reads a
  * verdict, so before this file every headline on the page — "Opened", "Signature
- * valid", "Rejected", "N ciphertexts permanently locked" — could have been a
+ * valid", "Rejected", "N ciphertexts waiting for the beacon" — could have been a
  * static string and the suite would still have been green.
  *
  * Three rules shape what is asserted here:
@@ -39,9 +39,7 @@ function trackErrors(page: Page): string[] {
 /**
  * Load the lab with the beacon stopped.
  *
- * Everything downstream of `state.notify()` re-renders on every tick, so an
- * unpaused clock rebuilds the per-item live regions under the assertions and
- * moves the round numbers they are checked against.
+ * Pausing keeps each test in charge of the round numbers it checks.
  */
 async function openLab(page: Page): Promise<void> {
   await page.goto('.')
@@ -117,7 +115,7 @@ test('a locked ciphertext opens to exactly the text that was locked', async ({ p
 
   // A message the source does not contain, so nothing downstream can be a
   // hardcoded echo of a preset.
-  const secret = '  sealed until the beacon says otherwise — 7f3a91 🔏\n  '
+  const secret = '\uFEFF  sealed until the beacon says otherwise — 7f3a91 🔏\n  '
   await page.locator('#lock-message').fill(secret)
   await lock(page, 3)
 
@@ -149,6 +147,47 @@ test('a locked ciphertext opens to exactly the text that was locked', async ({ p
   await expect(item.locator('.vault-badge')).toHaveText('open')
 
   expect(errors).toEqual([])
+})
+
+test('clock updates keep the vault and published-round controls keyboard usable', async ({ page }) => {
+  await page.clock.install()
+  await openLab(page)
+  await lock(page, 5)
+
+  const clockRound = page.locator('#clock-round')
+  const item = page.locator('#lock .vault-item').first()
+  const open = item.getByRole('button', { name: /^Open with round/ })
+  await open.focus()
+  await page.keyboard.press('Enter')
+  const early = item.getByText('Nothing to decrypt with', { exact: true })
+  await expect(early).toBeVisible()
+
+  await page.getByRole('button', { name: 'Resume', exact: true }).click()
+  await open.focus()
+  const startingRound = Number(await clockRound.textContent())
+  await page.clock.runFor(1000)
+  await expect(clockRound).toHaveText(String(startingRound + 1))
+  await expect(open).toBeFocused()
+  await expect(early).toBeVisible()
+
+  const published = page.locator('.rounditem').filter({
+    has: page.getByText(`round ${startingRound + 1}`, { exact: true }),
+  })
+  const verify = published.getByRole('button', { name: 'Verify', exact: true })
+  await verify.focus()
+  await page.clock.runFor(1000)
+  await expect(verify).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#beacon .live')).toContainText('Signature valid')
+
+  await page.clock.runFor(6000)
+  await expect(published).toHaveCount(0)
+  await expect(page.locator('.rounditem').last().getByRole('button', { name: 'Verify' })).toBeFocused()
+
+  await open.focus()
+  await page.keyboard.press('Enter')
+  await expect(item.locator('.verdict')).toBeFocused()
+  await expect(early).toBeHidden()
 })
 
 test('the wire size adds up from the byte stats printed beside it', async ({ page }) => {
@@ -354,10 +393,10 @@ test('the outage panel counts exactly the ciphertexts the vault marks stranded',
   // And its headline verdict repeats the count a third time, through a third
   // code path, alongside a list with one entry per stranded item.
   const alarm = page.locator('#outage .verdict-alarm')
-  await expect(alarm).toContainText(`${strandedCards} ciphertexts permanently locked`)
+  await expect(alarm).toContainText(`${strandedCards} ciphertexts waiting for the beacon`)
   await expect(page.locator('#outage .live li')).toHaveCount(strandedCards)
 
-  // Every listed item names the round that will never be signed, and that
+  // Every listed item names a round that is still unpublished, and that
   // round is the one its vault card advertises.
   const listed = await page.locator('#outage .live li').allInnerTexts()
   const cardRounds = await page
@@ -378,6 +417,15 @@ test('the outage panel counts exactly the ciphertexts the vault marks stranded',
   const haltedAt = Number(firstGroup(s['Beacon'] ?? '', /halted at round (\d+)/))
   for (const round of cardRounds) expect(Number(round)).toBeGreaterThan(haltedAt)
 
+  await page.locator('#outage').getByRole('button', { name: 'Restart the beacon' }).click()
+  await expect(alarm).toHaveCount(0)
+  await expect(page.locator('#lock .vault-item.is-stranded')).toHaveCount(0)
+  for (let i = 0; i < 2; i++) {
+    await page.getByRole('button', { name: 'Fast-forward 10 rounds' }).click()
+  }
+  const formerlyStranded = page.locator('#lock .vault-item.is-ready').first()
+  await formerlyStranded.getByRole('button', { name: /^Open with round/ }).click()
+  await expect(page.locator('#lock .vault-item.is-open .plaintext').first()).toHaveText('far two')
   expect(errors).toEqual([])
 })
 

@@ -41,7 +41,7 @@ export function mountIntro(host: HTMLElement): void {
     [
       'Make everybody wait',
       'Beacon timelock',
-      'Nobody grinds at all. The key arrives on a public schedule and arrives for everyone at the same instant.',
+      'No recipient runs a delay computation. A single scheduled publication supplies the key to everyone who receives it.',
     ],
   ]
   for (const [kicker, name, body] of models) {

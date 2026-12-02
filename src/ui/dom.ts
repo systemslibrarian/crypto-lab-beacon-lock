@@ -114,23 +114,28 @@ export function statRow(...stats: Child[]): HTMLElement {
 }
 
 /** A labelled proportional bar. */
-export function meter(label: string, value: number, max: number, valueText: string): HTMLElement {
-  const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0
-  return el(
+export function meter(label: string, max: number) {
+  const readout = el('span', { class: 'meter-value' })
+  const fill = el('div', { class: 'meter-fill' })
+  const track = el('div', { class: 'meter-track', role: 'img' }, fill)
+  const root = el(
     'div',
     { class: 'meter' },
     el(
       'div',
       { class: 'meter-head' },
       el('span', { class: 'meter-label', text: label }),
-      el('span', { class: 'meter-value', text: valueText }),
+      readout,
     ),
-    el(
-      'div',
-      { class: 'meter-track', role: 'img', 'aria-label': `${label}: ${valueText}` },
-      el('div', { class: 'meter-fill', style: `width:${pct}%` }),
-    ),
+    track,
   )
+  function update(value: number, valueText: string): void {
+    const percent = Math.max(0, Math.min(100, (value / max) * 100))
+    readout.textContent = valueText
+    track.setAttribute('aria-label', `${label}: ${valueText}`)
+    fill.style.width = `${percent}%`
+  }
+  return { root, update }
 }
 
 /** A live region for async / on-click results. */
