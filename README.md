@@ -127,8 +127,9 @@ constant-time, and no key material on the page should protect anything you care 
 - **You cannot accept a liveness dependency.** If the beacon never publishes the target signature, recipients cannot use the normal decryption path. Use a
   time-lock puzzle or a VDF, where enough electricity always eventually wins.
 - **Your horizon is decades.** This is a bet on both BLS12-381 and an organisation, for the whole
-  period. It is also not post-quantum: a large quantum computer recovers the beacon's secret from
-  its published key and opens every ciphertext ever locked to that chain, retroactively.
+  period. It is also not post-quantum. Fault tolerance controls errors during a quantum
+  calculation. Q-Day for this system would also require enough capacity and speed to
+  compromise the deployed beacon key. That could expose even previously locked ciphertexts.
 - **You need a release condition that is not time.** "When somebody proves X" is witness
   encryption, a different and much less practical primitive. This releases on a publication event
   and on nothing else.

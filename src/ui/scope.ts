@@ -75,7 +75,7 @@ export function mountScope(host: HTMLElement): void {
         text: `That BLS12-381 is strong enough for your horizon. Its conjectured security is about ${CURVE.securityBits} bits after the 2016 exTNFS improvements, down from the 128 originally claimed. A ciphertext locked for thirty years is a bet on that number holding for thirty years.`,
       }),
       el('li', {
-        text: 'That timelock encryption is post-quantum. It is not. Quantum computers already exist. A cryptographically relevant one would be powerful and reliable enough to undermine deployed public-key systems. That could also expose earlier ciphertexts locked to this chain. There is no drop-in pairing-free replacement.',
+        text: 'That timelock encryption is post-quantum. It is not. Quantum computers already exist. Fault tolerance keeps errors in check during a calculation. Q-Day would require enough capacity and speed to break a deployed public-key system in practice. That could also expose earlier ciphertexts locked to this chain. There is no drop-in pairing-free replacement.',
       }),
       el('li', {
         text: 'That the beacon will behave. Punctuality and non-collusion are assumptions about an organisation, and no amount of mathematics on this page addresses them.',
