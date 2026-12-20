@@ -269,7 +269,7 @@ export function mountAttack(host: HTMLElement): void {
           text: 'Breaking either assumption Theorem 1 of the tlock paper reduces to, in the random oracle model: gap Diffie–Hellman — deriving s·Q from (Q, s·G₂) — or co-bilinear Diffie–Hellman, which is what hides the GT mask. Around 2¹²⁶ work classically on BLS12-381, and these are what the whole scheme sits on.',
         }),
         el('li', {
-          text: 'A large-scale quantum computer. Shor’s algorithm recovers s from s·G₂, and every ciphertext ever locked to that chain opens at once, retroactively. Timelock encryption is not post-quantum, and nobody has a pairing-free replacement with the same properties.',
+          text: 'A sufficiently large, fault-tolerant quantum computer. Shor’s algorithm recovers s from s·G₂, and every ciphertext ever locked to that chain opens at once, retroactively. Timelock encryption is not post-quantum, and nobody has a pairing-free replacement with the same properties.',
         }),
         el('li', {
           text: 'Compromising a threshold of the beacon’s operators, who could then extract far-future round keys quietly and never publish that they did.',
