@@ -6,10 +6,12 @@
   "description": "Beacon-based timelock encryption: a ciphertext locked to a future drand round, opened by the beacon's BLS signature acting as an IBE private key.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run reading:check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:a11y": "playwright test"
+    "test:a11y": "playwright test",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "dependencies": {
     "@noble/curves": "^2.5.0",
