@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:50:40.652021+00:00",
+  "checkedUtc": "2026-12-22T03:15:18.676043+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -50,6 +50,116 @@
       "officialSource": "https://www.rfc-editor.org/info/rfc5869",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5869",
       "note": null
+    },
+    {
+      "doi": "10.1007/3-540-45682-1_30",
+      "crossrefDoi": "10.1007/3-540-45682-1_30",
+      "title": "Short Signatures from the Weil Pairing",
+      "authors": [
+        "Dan Boneh",
+        "Ben Lynn",
+        "Hovav Shacham"
+      ],
+      "editors": [],
+      "year": 2001,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-45682-1_30",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-45682-1_30",
+      "catalogId": "CL15810",
+      "checkedUtc": "2026-12-22T03:15:18.674529+00:00",
+      "catalogRowAtCheck": 40741,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only."
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "authors": [
+        "Morris J. Dworkin"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "catalogId": "CL11469",
+      "checkedUtc": "2026-12-22T03:15:18.675321+00:00",
+      "catalogRowAtCheck": 35035,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only."
+    },
+    {
+      "doi": "10.17487/RFC9380",
+      "crossrefDoi": "10.17487/rfc9380",
+      "title": "Hashing to Elliptic Curves",
+      "authors": [
+        "A. Faz-Hernandez",
+        "S. Scott",
+        "N. Sullivan",
+        "R. S. Wahby",
+        "C. A. Wood"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, IRTF, 2023.",
+      "officialSource": "https://www.rfc-editor.org/rfc/rfc9380.html",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9380",
+      "catalogId": "CL18903",
+      "checkedUtc": "2026-12-22T03:15:18.675955+00:00",
+      "catalogRowAtCheck": 43936,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T03:15:18.676029+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/3-540-44647-8_13",
+        "catalogId": "CL304",
+        "catalogRowAtCheck": 412,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Catalog records the original Boneh–Franklin 2001 work without a DOI. Reading uses its independently verified published chapter DOI; no PDF byte-equivalence claim.",
+        "selectionReason": "The Boneh–Franklin construction lineage used by the beacon-based encryption explanation."
+      },
+      {
+        "doi": "10.1007/3-540-45682-1_30",
+        "catalogId": "CL15810",
+        "catalogRowAtCheck": 40741,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "The original BLS construction supplies signature background for the beacon value that releases the round’s IBE decryption key. The deployed beacon separately fixes its threshold protocol, BLS12-381 parameters and encodings."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-38D",
+        "catalogId": "CL11469",
+        "catalogRowAtCheck": 35035,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "Specifies GCM, used for the browser envelope’s authenticated AES-256 payload encryption. The IBE layer releases the content key; it does not replace the payload-authentication requirements."
+      },
+      {
+        "doi": "10.17487/RFC9380",
+        "catalogId": "CL18903",
+        "catalogRowAtCheck": 43936,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "The hash-to-curve specification relevant to the library-backed identity-to-point mapping. The IBE and beacon protocols separately choose the suite and domain-separation context."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four catalog work readings for beacon-based release and the implemented encryption components. Original IBE/BLS construction papers and normative GCM/hash-to-curve specifications selected for actual layers; no hardness assessment or new scientific acceptance credit.",
+  "readingAnnotationCorrection": {
+    "doi": "10.17487/RFC5869",
+    "previousNote": "The extract-and-expand KDF specification used for session-key derivation.",
+    "correctedNote": "The HKDF specification is companion reading for the age file-format context discussed by the lab. This browser envelope does not implement age’s HKDF or complete file-format layer.",
+    "reason": "The current implementation and README explicitly omit age HKDF; the earlier implementation-role annotation was too broad.",
+    "implementationEvidence": [
+      "src/ui/scope.ts",
+      "README.md"
+    ],
+    "minimumSelectionEffect": "Retained companion reference, excluded from the four selected implementation/construction DOI works."
+  }
 }

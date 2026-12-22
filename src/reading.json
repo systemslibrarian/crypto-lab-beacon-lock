@@ -13,6 +13,30 @@
     "doi": "10.17487/RFC5869",
     "catalogId": "CL18604",
     "checkedUtc": "2026-12-21",
-    "note": "The extract-and-expand KDF specification used for session-key derivation."
+    "note": "The HKDF specification is companion reading for the age file-format context discussed by the lab. This browser envelope does not implement age’s HKDF or complete file-format layer."
+  },
+  {
+    "label": "Original BLS signature construction",
+    "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001.",
+    "doi": "10.1007/3-540-45682-1_30",
+    "catalogId": "CL15810",
+    "checkedUtc": "2026-12-22",
+    "note": "The original BLS construction supplies signature background for the beacon value that releases the round’s IBE decryption key. The deployed beacon separately fixes its threshold protocol, BLS12-381 parameters and encodings."
+  },
+  {
+    "label": "GCM authenticated-encryption construction",
+    "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-22",
+    "note": "Specifies GCM, used for the browser envelope’s authenticated AES-256 payload encryption. The IBE layer releases the content key; it does not replace the payload-authentication requirements."
+  },
+  {
+    "label": "Hashing identities to curve points",
+    "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, IRTF, 2023.",
+    "doi": "10.17487/RFC9380",
+    "catalogId": "CL18903",
+    "checkedUtc": "2026-12-22",
+    "note": "The hash-to-curve specification relevant to the library-backed identity-to-point mapping. The IBE and beacon protocols separately choose the suite and domain-separation context."
   }
 ]
