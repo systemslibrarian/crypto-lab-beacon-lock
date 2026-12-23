@@ -50,8 +50,8 @@ import type { Page } from '@playwright/test';
  *  - TEXT SCROLLED OUT OF A CLIPPING ANCESTOR PAINTS NOTHING. Here the clipping
  *    boxes are every `.hexblock` (`overflow-x: auto` around a 96-byte G2 point
  *    or a 576-byte GT element), `.hexblock-tall` (`max-height: 8rem` over the
- *    1152-hex-digit pairing outputs the hexDiff prints), `.tablewrap`,
- *    `.chart-host` and `.labnav-scroll`. Content scrolled past those boxes is
+ *    1152-hex-digit pairing outputs the hexDiff prints), `.tablewrap` and
+ *    `.chart-host`. Content scrolled past those boxes is
  *    not dimmed or partly drawn — it is absent from the frame, and asking what
  *    colour it sits on has no answer. Its rect is still outside every
  *    ancestor's box, so the ancestor walk would find nothing behind it and fall
@@ -407,8 +407,8 @@ export async function auditContrast(page: Page): Promise<ContrastFailure[]> {
      * An `overflow: auto` container paints only what falls inside that box.
      * Content scrolled beyond it is not dimmed or partly drawn — it is absent
      * from the frame, and asking what colour it sits on has no answer. Here
-     * that is every `.hexblock` and `.hexblock-tall`, every `.tablewrap`,
-     * `.chart-host` and `.labnav-scroll`.
+     * that is every `.hexblock` and `.hexblock-tall`, every `.tablewrap` and
+     * `.chart-host`.
      */
     const clippers = Array.from(document.querySelectorAll('body *')).filter((el) => {
       const cs = styleOf(el);

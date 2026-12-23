@@ -1,7 +1,12 @@
 /**
- * Exhibit navigator. The page is long on purpose — each exhibit is the whole
- * story for somebody — so this is the map, plus the beacon status readout that
- * every panel depends on and the presenter controls.
+ * Exhibit strip, in the shared Crypto Lab layout. The page is long on purpose —
+ * each exhibit is the whole story for somebody — so this is the map: one
+ * numbered cell per exhibit, one row on a desktop and a grid on a phone, never
+ * a sideways scroller. Just below it sit the beacon status readout that every
+ * panel depends on and the presenter controls.
+ *
+ * Every exhibit keeps its plain `#id` anchor, so any section can be linked
+ * from a class, an article or a slide.
  */
 
 import { add, button, clear, el } from './dom'
@@ -19,23 +24,20 @@ export const SECTIONS: ReadonlyArray<{ id: string; label: string }> = [
 ]
 
 export function mountNav(host: HTMLElement): void {
-  const nav = el('nav', { class: 'labnav', 'aria-label': 'Exhibits' })
-  const list = el('ul', { class: 'labnav-list' })
+  const nav = el('nav', { class: 'exhibit-strip', 'aria-label': 'Exhibits' })
+  const list = el('ol', { role: 'list' })
   const links = new Map<string, HTMLAnchorElement>()
 
-  for (const section of SECTIONS) {
-    const a = el('a', { class: 'labnav-link', href: `#${section.id}`, text: section.label })
+  SECTIONS.forEach((section, i) => {
+    // The number is aria-hidden, so each link is named by its title alone.
+    const a = el(
+      'a',
+      { class: 'exhibit-strip-item labnav-link', href: `#${section.id}` },
+      el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
+      ` ${section.label}`,
+    )
     links.set(section.id, a)
     list.appendChild(el('li', {}, a))
-  }
-
-  // Narrow viewports get a menu instead of a horizontally scrolling strip.
-  const select = el('select', { class: 'labnav-select', 'aria-label': 'Jump to an exhibit' })
-  for (const section of SECTIONS) {
-    select.appendChild(el('option', { value: section.id, text: section.label }))
-  }
-  select.addEventListener('change', () => {
-    document.getElementById(select.value)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   })
 
   const resetBtn = button('Reset lab', () => state.reset(), 'btn-quiet btn-small')
@@ -48,12 +50,7 @@ export function mountNav(host: HTMLElement): void {
     'aria-label': 'Beacon status',
   })
 
-  add(
-    nav,
-    el('div', { class: 'labnav-scroll' }, list),
-    select,
-    el('div', { class: 'labnav-actions' }, status, resetBtn),
-  )
+  add(nav, list, el('div', { class: 'labnav-actions' }, status, resetBtn))
   host.appendChild(nav)
 
   function renderStatus(): void {
@@ -89,7 +86,6 @@ export function mountNav(host: HTMLElement): void {
           if (isCurrent) a.setAttribute('aria-current', 'true')
           else a.removeAttribute('aria-current')
         }
-        if (current) select.value = current.id
       },
       { rootMargin: '-120px 0px -55% 0px' },
     )

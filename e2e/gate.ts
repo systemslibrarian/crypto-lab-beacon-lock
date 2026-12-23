@@ -60,10 +60,11 @@ export const NARROW = { width: 380, height: 800 };
  * right now" can exit through a gap between waves. Require quiescence to hold
  * for several consecutive frames instead.
  *
- * Scroll position is part of "held still" because this lab scrolls itself: the
- * exhibit navigator's `<select>` calls `scrollIntoView({ behavior: 'smooth' })`,
- * which is a JS-initiated scroll and keeps animating regardless of the
+ * Scroll position is part of "held still" because a JS-initiated smooth scroll
+ * (`scrollIntoView({ behavior: 'smooth' })`, which the exhibit navigator's old
+ * narrow-viewport `<select>` used) keeps animating regardless of the
  * reduced-motion preference — and does not appear in `document.getAnimations()`.
+ * The exhibit strip's links are plain anchors, but the check stays.
  * Measuring contrast while the document is still moving reads rects that are
  * stale by the time the ancestor walk uses them.
  */
@@ -202,7 +203,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
  *
  * WCAG 1.4.10 (Reflow, AA). axe has no rule for this at all, and this lab is a
  * plausible offender at 380px: it prints 1152-hex-digit GT elements, a
- * `min-width: 34rem` SVG chart, an eight-link sticky navigator, a comparison
+ * `min-width: 34rem` SVG chart, an eight-cell exhibit strip, a comparison
  * table and a stepper track of eight dots.
  */
 export async function expectNoHorizontalOverflow(page: Page, label: string): Promise<void> {
@@ -760,16 +761,12 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
     await scanAt(`expert disclosure ${i + 1} of ${total} open`);
   }
 
-  // ── The exhibit navigator, in whichever form this viewport shows ─────────
-  const menu = page.locator('.labnav-select');
-  if (await menu.isVisible()) {
-    await menu.selectOption('attack');
-    await scanAt('navigator — the attack exhibit reached through the narrow menu');
-  } else {
-    await page.locator('.labnav-link[href="#attack"]').click();
-    await expect(page.locator('.labnav-link.is-current')).toBeVisible();
-    await scanAt('navigator — attack link followed, current link marked');
-  }
+  // ── The exhibit strip: one row on a desktop, a grid of cells on a phone ──
+  // The same links at every width (the narrow-viewport <select> is gone), so
+  // both viewports follow the attack link and scan the marked cell.
+  await page.locator('.labnav-link[href="#attack"]').click();
+  await expect(page.locator('.labnav-link.is-current')).toBeVisible();
+  await scanAt('exhibit strip — attack link followed, current cell marked');
 
   // ── Destructive last: a chained chain cannot address the future ──────────
   await page.locator('#clock-scheme').selectOption('chained');
@@ -791,7 +788,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await byName('Pause').click();
   await expect(page.locator('.clock-state')).toHaveText('paused');
   await expect(page.locator('.vault-item')).toHaveCount(0);
-  await scanAt('lab reset from the navigator');
+  await scanAt('lab reset from under the exhibit strip');
 
   reportCollected();
 }
