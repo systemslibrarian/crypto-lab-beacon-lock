@@ -110,6 +110,57 @@
       "checkedUtc": "2026-12-22T03:15:18.675955+00:00",
       "catalogRowAtCheck": 43936,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only."
+    },
+    {
+      "doi": "10.1007/s00145-011-9114-1",
+      "title": "Secure Integration of Asymmetric and Symmetric Encryption Schemes",
+      "authors": [
+        "Eiichiro Fujisaki",
+        "Tatsuaki Okamoto"
+      ],
+      "year": 2013,
+      "venue": "Journal of Cryptology",
+      "volume": "26",
+      "issue": "1",
+      "pages": "80–101",
+      "catalogId": "CL16488",
+      "citation": "Eiichiro Fujisaki, Tatsuaki Okamoto. Secure Integration of Asymmetric and Symmetric Encryption Schemes. Journal of Cryptology 26(1), 2013, pp. 80–101.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-011-9114-1",
+      "catalogIdentityStatus": "Title and first author match the Master Catalog row CL16488 (Journal of Cryptology, 2013). OpenAlex gives publication year 2011, the online-first date; volume 26, issue 1, pp. 80–101 is the 2013 issue the catalog records. OpenAlex has no abstract, so the note keeps to the title and to the lab's own description of FullIdent. Bibliographic identity only."
+    },
+    {
+      "doi": "10.1007/978-3-662-53018-4_20",
+      "title": "Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case",
+      "authors": [
+        "Taechan Kim",
+        "Razvan Barbulescu"
+      ],
+      "year": 2016,
+      "venue": "Advances in Cryptology — CRYPTO 2016",
+      "pages": "543–571",
+      "catalogId": "EP2015-1027",
+      "citation": "Taechan Kim, Razvan Barbulescu. Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case. Advances in Cryptology — CRYPTO 2016, 2016, pp. 543–571.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-53018-4_20",
+      "catalogIdentityStatus": "Title and first author match the Master Catalog row EP2015-1027 (OpenAlex spells the first author Tae-Chan Kim). The catalog year 2015 is the ePrint year (2015/1027); the CRYPTO 2016 chapter is the published version and OpenAlex gives 2016. OpenAlex has no abstract, so the note keeps to the title and to the Scope exhibit's own exTNFS sentence. Bibliographic identity only."
+    },
+    {
+      "doi": "10.1137/s0097539795293172",
+      "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+      "authors": [
+        "Peter W. Shor"
+      ],
+      "year": 1997,
+      "venue": "SIAM Journal on Computing",
+      "volume": "26",
+      "issue": "5",
+      "pages": "1484–1509",
+      "catalogId": "ARX-quant-ph-9508027v2",
+      "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484–1509.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/s0097539795293172",
+      "catalogIdentityStatus": "Title and first author match the Master Catalog row ARX-quant-ph-9508027v2. The catalog year 1996 is the arXiv version (quant-ph/9508027); the SIAM Journal on Computing article is the published version and OpenAlex gives 1997. The note follows the OpenAlex abstract and the Break it yourself exhibit. Bibliographic identity only."
     }
   ],
   "catalogSelection": {
@@ -147,6 +198,24 @@
         "catalogReviewStatusAtCheck": "Reviewed",
         "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
         "selectionReason": "The hash-to-curve specification relevant to the library-backed identity-to-point mapping. The IBE and beacon protocols separately choose the suite and domain-separation context."
+      },
+      {
+        "doi": "10.1007/s00145-011-9114-1",
+        "catalogId": "CL16488",
+        "identityStatus": "Title and first author matched to the Master Catalog and to OpenAlex on 2026-12-23; publication year differs only by the online-first date. Bibliographic identity only.",
+        "selectionReason": "The chosen-ciphertext transform behind FullIdent and behind the Break it yourself refusals."
+      },
+      {
+        "doi": "10.1007/978-3-662-53018-4_20",
+        "catalogId": "EP2015-1027",
+        "identityStatus": "Title and first author matched to the Master Catalog and to OpenAlex on 2026-12-23; the catalog year is the ePrint year. Bibliographic identity only.",
+        "selectionReason": "The 2016 exTNFS cryptanalysis that the Scope exhibit cites for BLS12-381's security estimate."
+      },
+      {
+        "doi": "10.1137/s0097539795293172",
+        "catalogId": "ARX-quant-ph-9508027v2",
+        "identityStatus": "Title and first author matched to the Master Catalog and to OpenAlex on 2026-12-23; the catalog year is the arXiv year. Bibliographic identity only.",
+        "selectionReason": "The quantum attack that Break it yourself lists as able to recover the beacon key."
       }
     ]
   },

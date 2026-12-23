@@ -203,20 +203,6 @@ npm run test:a11y      # axe WCAG 2.1 A/AA gate, both themes (needs a build firs
 
 ---
 
-## Related Demos
-
-- [crypto-lab-ibe-gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) — the same
-  Boneh–Franklin scheme with a human identity and a private key generator. This lab is that lab
-  with the authority replaced by a timer.
-- [crypto-lab-time-lock-puzzle](https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/) —
-  the 1996 answer: make the opener pay.
-- [crypto-lab-vdf](https://systemslibrarian.github.io/crypto-lab-vdf/) — the same grind, made
-  checkable, so the world pays once.
-- [crypto-lab-threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) —
-  what the League of Entropy is actually doing with that master secret.
-
----
-
 ## Build & Verify
 
 **119 unit tests** (Vitest, colocated as `src/**/*.test.ts`), of which the known-answer tests are:
@@ -320,12 +306,30 @@ machine's numbers rather than a quoted figure.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Identity-based encryption construction.** Dan Boneh, Matt Franklin. Identity-Based Encryption from the Weil Pairing. Advances in Cryptology — CRYPTO 2001, 2001, pp. 213-229. [doi:10.1007/3-540-44647-8_13](https://doi.org/10.1007/3-540-44647-8_13). The Boneh–Franklin construction lineage used by the beacon-based encryption explanation.
+- **Fujisaki–Okamoto chosen-ciphertext transform.** Eiichiro Fujisaki, Tatsuaki Okamoto. Secure Integration of Asymmetric and Symmetric Encryption Schemes. Journal of Cryptology 26(1), 2013, pp. 80–101. [doi:10.1007/s00145-011-9114-1](https://doi.org/10.1007/s00145-011-9114-1). The journal version of the conversion that joins an asymmetric and a symmetric scheme into one hybrid scheme; Boneh–Franklin apply it to BasicIdent to obtain FullIdent, the scheme this lab runs. Its check, which recomputes r and rebuilds r·G₂, is what rejects the wrong-round signature, the flipped bits in V and W and the substituted U in Break it yourself.
 - **HKDF specification.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The HKDF specification is companion reading for the age file-format context discussed by the lab. This browser envelope does not implement age’s HKDF or complete file-format layer.
 - **Original BLS signature construction.** Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001. [doi:10.1007/3-540-45682-1_30](https://doi.org/10.1007/3-540-45682-1_30). The original BLS construction supplies signature background for the beacon value that releases the round’s IBE decryption key. The deployed beacon separately fixes its threshold protocol, BLS12-381 parameters and encodings.
 - **GCM authenticated-encryption construction.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). Specifies GCM, used for the browser envelope’s authenticated AES-256 payload encryption. The IBE layer releases the content key; it does not replace the payload-authentication requirements.
 - **Hashing identities to curve points.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, IRTF, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). The hash-to-curve specification relevant to the library-backed identity-to-point mapping. The IBE and beacon protocols separately choose the suite and domain-separation context.
+- **Discrete-logarithm attack on pairing target fields.** Taechan Kim, Razvan Barbulescu. Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case. Advances in Cryptology — CRYPTO 2016, 2016, pp. 543–571. [doi:10.1007/978-3-662-53018-4_20](https://doi.org/10.1007/978-3-662-53018-4_20). Introduces the extended tower number field sieve, a new complexity for discrete logarithms in finite fields of medium characteristic, the kind of extension field a pairing maps into. It is the 2016 exTNFS improvement the Scope exhibit cites for BLS12-381’s conjectured security falling from the 128 bits first claimed to about 126.
+- **Quantum attack on discrete logarithms.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484–1509. [doi:10.1137/s0097539795293172](https://doi.org/10.1137/s0097539795293172). Gives efficient algorithms for factoring and for discrete logarithms on a hypothetical quantum computer. Break it yourself lists it among the things that would break this lab: on a sufficiently large, fault-tolerant quantum computer it recovers the beacon secret s from s·G₂, and every ciphertext locked to that chain opens.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/)
+- [Time-Lock Puzzle](https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/)
+- [VDF](https://systemslibrarian.github.io/crypto-lab-vdf/)
+- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/)
+- [Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/)
+- [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->

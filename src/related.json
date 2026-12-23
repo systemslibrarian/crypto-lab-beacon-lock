@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ibe-gate",
+    "title": "IBE Gate"
+  },
+  {
+    "id": "time-lock-puzzle",
+    "title": "Time-Lock Puzzle"
+  },
+  {
+    "id": "vdf",
+    "title": "VDF"
+  },
+  {
+    "id": "threshold-decrypt",
+    "title": "Threshold Decrypt"
+  },
+  {
+    "id": "pairing-gate",
+    "title": "Pairing Gate"
+  },
+  {
+    "id": "dkg-gate",
+    "title": "DKG Gate"
+  }
+]

@@ -8,6 +8,14 @@
     "note": "The Boneh–Franklin construction lineage used by the beacon-based encryption explanation."
   },
   {
+    "label": "Fujisaki–Okamoto chosen-ciphertext transform",
+    "citation": "Eiichiro Fujisaki, Tatsuaki Okamoto. Secure Integration of Asymmetric and Symmetric Encryption Schemes. Journal of Cryptology 26(1), 2013, pp. 80–101.",
+    "doi": "10.1007/s00145-011-9114-1",
+    "catalogId": "CL16488",
+    "checkedUtc": "2026-12-23",
+    "note": "The journal version of the conversion that joins an asymmetric and a symmetric scheme into one hybrid scheme; Boneh–Franklin apply it to BasicIdent to obtain FullIdent, the scheme this lab runs. Its check, which recomputes r and rebuilds r·G₂, is what rejects the wrong-round signature, the flipped bits in V and W and the substituted U in Break it yourself."
+  },
+  {
     "label": "HKDF specification",
     "citation": "Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010.",
     "doi": "10.17487/RFC5869",
@@ -38,5 +46,21 @@
     "catalogId": "CL18903",
     "checkedUtc": "2026-12-22",
     "note": "The hash-to-curve specification relevant to the library-backed identity-to-point mapping. The IBE and beacon protocols separately choose the suite and domain-separation context."
+  },
+  {
+    "label": "Discrete-logarithm attack on pairing target fields",
+    "citation": "Taechan Kim, Razvan Barbulescu. Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case. Advances in Cryptology — CRYPTO 2016, 2016, pp. 543–571.",
+    "doi": "10.1007/978-3-662-53018-4_20",
+    "catalogId": "EP2015-1027",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces the extended tower number field sieve, a new complexity for discrete logarithms in finite fields of medium characteristic, the kind of extension field a pairing maps into. It is the 2016 exTNFS improvement the Scope exhibit cites for BLS12-381’s conjectured security falling from the 128 bits first claimed to about 126."
+  },
+  {
+    "label": "Quantum attack on discrete logarithms",
+    "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484–1509.",
+    "doi": "10.1137/s0097539795293172",
+    "catalogId": "ARX-quant-ph-9508027v2",
+    "checkedUtc": "2026-12-23",
+    "note": "Gives efficient algorithms for factoring and for discrete logarithms on a hypothetical quantum computer. Break it yourself lists it among the things that would break this lab: on a sufficiently large, fault-tolerant quantum computer it recovers the beacon secret s from s·G₂, and every ciphertext locked to that chain opens."
   }
 ]
