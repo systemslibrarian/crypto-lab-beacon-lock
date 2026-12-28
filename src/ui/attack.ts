@@ -121,7 +121,7 @@ export function mountAttack(host: HTMLElement): void {
           result.ok
             ? 'the point at infinity opened the ciphertext'
             : `decrypt() classified it as “${result.reason}”`,
-          'Worth trying because plenty of real code has crashed or silently accepted here. This one is refused a step earlier than the other eight: @noble/curves will not pair the point at infinity at all, so decrypt() never reaches the Fujisaki–Okamoto check — it catches the library’s refusal and reports the input as malformed. A rejection, but from the deserialisation layer rather than from the scheme.',
+          'Worth trying because plenty of real code has crashed or silently accepted here. This one is refused a step earlier than the other seven that fail: @noble/curves will not pair the point at infinity at all, so decrypt() never reaches the Fujisaki–Okamoto check — it catches the library’s refusal and reports the input as malformed. A rejection, but from the pairing code of the library rather than from the check in the scheme.',
         )
       },
     },

@@ -17,8 +17,8 @@
  *               is computable right now, by anyone. That computable-in-advance
  *               message is the IBE identity a ciphertext gets locked to.
  *
- * drand's `quicknet` chain is unchained, on purpose, and shipping it is what
- * made practical timelock encryption available on a public network.
+ * drand's `quicknet` chain is unchained, on purpose. It replaced `fastnet`,
+ * the unchained network that brought timelock encryption to mainnet in March 2023.
  *
  * Signature verification is the pairing equation, written out rather than
  * delegated: e(σ, G₂) == e(H₁(m), P_pub).

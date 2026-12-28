@@ -8,7 +8,7 @@
  *
  * The sender walks the left path using only public data. The beacon later
  * publishes s·Q. The receiver walks the right path. Neither ever holds what
- * the other held, and they arrive at the same 576-byte element of GT. Step 6
+ * the other held, and they arrive at the same 576-byte element of GT. Step 7
  * prints both and compares them digit by digit — that comparison is the entire
  * point of this exhibit, and it is why the panel refuses to simply say "they
  * are equal".
@@ -254,7 +254,7 @@ const STEPS: readonly Step[] = [
         hexBlock(elide(toHex(run.U.toBytes()), 64, 24), 'U — the sender’s ephemeral public value'),
         el('p', {
           class: 'note',
-          text: 'At this instant the ciphertext exists and nothing in the universe can open it. The other half of the pairing needs s·Q, and nobody has signed that round.',
+          text: 'At this instant the ciphertext exists and nobody without s can open it. The other half of the pairing needs s·Q, and nobody has signed that round. Only the beacon operator could sign it early.',
         }),
       )
     },
@@ -400,7 +400,7 @@ export function mountMechanism(host: HTMLElement): void {
   const section = panel(
     'mechanism',
     'The mechanism, one step at a time',
-    'Eight steps from "name a future round" to "the plaintext is on screen". Step through them — the sixth is the one worth the ticket price.',
+    'Eight steps from "name a future round" to "the plaintext is on screen". Step through them — the seventh is the one worth the ticket price.',
   )
 
   let run = buildRun()

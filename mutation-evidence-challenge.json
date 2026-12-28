@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T01:19:32.446Z",
+  "recordedAt": "2026-12-28T15:54:41.643Z",
   "testFile": "src/challenge",
   "sourceSha256": "2ed69ab68203d88b06fc91c86501233be353eb8a1928b72d54e64e7fb52857e3",
-  "baselineArtifactSha256": "5a9884391404e02806e585b2db6458c7dfbbbc0061acfdc05059b6da9d9c578c",
-  "restoredArtifactSha256": "5a9884391404e02806e585b2db6458c7dfbbbc0061acfdc05059b6da9d9c578c",
+  "baselineArtifactSha256": "924df827c0c312c8c38c9a09e55622b577037c70ce35618ee292aa1462c41385",
+  "restoredArtifactSha256": "924df827c0c312c8c38c9a09e55622b577037c70ce35618ee292aa1462c41385",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "80087b5ad9241033bd7cd437f2bfac2f635c9eb257c196212ac9b2aaa4a9d9e6",
+      "artifactSha256": "328b1573d8489d06a988eaf96cf7547a09fd0d4c6194d141fdd4067ae24b59ce",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "74870b18257d88e5061cc1a58550babe578ce601cf150dea0756d9d59851a284",
+      "artifactSha256": "6d0a5002e6786dc98fabab3a16b6f79e208cda18118ce23ce0686ba7df164714",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "every round is published",
       "file": "src/challenge/which-attempts-open.ts",
-      "artifactSha256": "38a089c6312e170e73a744d1f1b7e46ae1cd92ce724be0ebb7bfc5995525ae82",
+      "artifactSha256": "a78b7814ed612ef4a6cf346acea7cbce5b4beb1a113eaa69d9542a3562a75c08",
       "failedTest": "reproduces every attempt that was worked out by hand, on the real curve"
     },
     {
       "name": "a forged signature is made with the right key",
       "file": "src/challenge/which-attempts-open.ts",
-      "artifactSha256": "be1d2e4290563c31945fd26d782cd584b55c4c2f74580ee49062dee6ae6082db",
+      "artifactSha256": "e956f2deba401ef4c8682cda0d1dde6d05e414f3cfcceb0080e96c70c26fe734",
       "failedTest": "reproduces every attempt that was worked out by hand, on the real curve"
     },
     {
       "name": "the round label is never changed",
       "file": "src/challenge/which-attempts-open.ts",
-      "artifactSha256": "1f1921c8403807340c1a952142143e58b2d668887420e073c47ecbe75a1bc6ac",
+      "artifactSha256": "72e1b2ec060754013b2a470a3ca3763d6256b79ed85f83053e1084b456dc814c",
       "failedTest": "reproduces every attempt that was worked out by hand, on the real curve"
     }
   ],

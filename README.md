@@ -192,7 +192,7 @@ Everything runs in the browser. No backend, no network requests, no key material
 | **Any bit flipped in V or W** | `r = H₃(σ, M)` covers both, so a flipped bit invalidates the ciphertext instead of malleating the plaintext. |
 | **Ciphertext relabelled with a nearer round** | The identity is derived from the round, so relabelling asks for a different key; separately, the round is the AEAD's associated data, so the GCM tag stops verifying. |
 | **Chained beacon** | There is no identity to encrypt to. `roundMessage()` throws rather than inventing a placeholder. |
-| **Malformed point offered as a signature** | `assertValidity()` on deserialization rejects off-curve and off-subgroup encodings. The identity element is refused one layer earlier still: it cannot be paired at all, so `decrypt()` catches that and reports `malformed` without ever reaching the FO check. |
+| **Malformed point offered as a signature** | `assertValidity()` on deserialization rejects off-curve and off-subgroup encodings. The identity element is refused inside `decrypt()`, one step before the FO check: it cannot be paired at all, so `decrypt()` catches that and reports `malformed` without ever reaching the FO check. |
 | **Missing FO check** *(what a BasicIdent implementation would do)* | Any curve point yields a full-length, plausible, wrong plaintext. There is a test that demonstrates exactly this, so the value of the check is shown rather than asserted. |
 
 ---
@@ -201,8 +201,9 @@ Everything runs in the browser. No backend, no network requests, no key material
 
 - **drand `tlock`** — the reference implementation, by Gailly, Melissaris and Romailler. Same
   construction as this page, with an age-compatible file format.
-- **drand quicknet** — the League of Entropy chain that made it deployable: unchained, three
-  seconds a round, signatures in G1, running since August 2023. The chain hash, group public key
+- **drand quicknet** — the League of Entropy chain that this lab follows: unchained, three
+  seconds a round, signatures in G1, running since August 2023. It replaced fastnet, which first
+  brought timelock encryption to the main network in March 2023. The chain hash, group public key
   and four real round signatures in this repo come from it.
 - **Sealed-bid auctions and MEV mitigation** — encrypt bids or transactions to a round shortly
   after the ordering is fixed, so nobody can front-run what they cannot read.

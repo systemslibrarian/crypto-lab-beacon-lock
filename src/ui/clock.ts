@@ -136,7 +136,7 @@ export function mountClock(host: HTMLElement): void {
         text: 'On a chained beacon, round n’s message contains round n−1’s signature. To write down what round n + 1000 will sign, you would need the 999 signatures in between — which is exactly the information you are waiting for. The identity is unknowable, so there is nothing to encrypt to.',
       }),
       el('p', {
-        text: 'Unchained beacons sign the round number alone. The message for any round, however far away, is one SHA-256 away from a number you already know. drand shipped quicknet in 2023 with that scheme, three-second rounds, and signatures in G1 — and timelock encryption became a thing you could actually deploy.',
+        text: 'Unchained beacons sign the round number alone. The message for any round, however far away, is one SHA-256 away from a number you already know. drand first offered this on its main network with fastnet, in March 2023, and replaced it with quicknet in August 2023: three-second rounds, and signatures in G1. That is how timelock encryption became a thing you could actually deploy.',
       }),
     ),
   )
