@@ -136,41 +136,42 @@ body {
   border: 0;
 }
 
-/* Element defaults are scoped to #app so they never fight the shared top bar. */
-#app p {
+/* Element defaults are scoped to #app so they never fight the shared top bar. The Challenge
+   panel brings its own text and controls, so they leave it out. */
+#app p:where(:not(#challenge *)) {
   margin: 0.6rem 0;
 }
-#app h2 {
+#app h2:where(:not(#challenge *)) {
   margin: 0 0 0.35rem;
   font-size: 1.35rem;
   line-height: 1.25;
 }
-#app h3 {
+#app h3:where(:not(#challenge *)) {
   margin: 1.2rem 0 0.4rem;
   font-size: 1.02rem;
 }
-#app h4 {
+#app h4:where(:not(#challenge *)) {
   margin: 0.6rem 0 0.2rem;
   font-size: 0.92rem;
 }
-#app a {
+#app a:where(:not(#challenge *)) {
   color: var(--accent-text);
   text-decoration: underline;
 }
-#app a:hover {
+#app a:hover:where(:not(#challenge *)) {
   text-decoration-thickness: 2px;
 }
-#app code,
+#app code:where(:not(#challenge *)),
 #app .mono {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   font-size: 0.92em;
 }
-#app :focus-visible {
+#app :focus-visible:where(:not(#challenge *)) {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
   border-radius: 3px;
 }
-#app figure {
+#app figure:where(:not(#challenge *)) {
   margin: 0;
 }
 #app [hidden] {
@@ -271,7 +272,7 @@ body {
 @media (min-width: 761px) and (max-width: 900px) {
   .exhibit-strip > ol {
     grid-auto-flow: row;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 760px) {
@@ -432,9 +433,9 @@ body {
   min-width: min(100%, 16rem);
   accent-color: var(--accent);
 }
-#app input[type='text'],
-#app select,
-#app textarea {
+#app input[type='text']:where(:not(#challenge *)),
+#app select:where(:not(#challenge *)),
+#app textarea:where(:not(#challenge *)) {
   font: inherit;
   font-size: 0.92rem;
   padding: 0.42rem 0.6rem;
@@ -444,13 +445,13 @@ body {
   color: var(--text);
   max-width: 100%;
 }
-#app textarea {
+#app textarea:where(:not(#challenge *)) {
   width: 100%;
   resize: vertical;
   font-family: inherit;
   line-height: 1.5;
 }
-#app select {
+#app select:where(:not(#challenge *)) {
   appearance: none;
   -webkit-appearance: none;
   padding-right: 2rem;
@@ -459,7 +460,7 @@ body {
   background-position: right 0.55rem center;
   background-size: 15px;
 }
-#app button {
+#app button:where(:not(#challenge *)) {
   font: inherit;
 }
 .btn {
@@ -1199,6 +1200,46 @@ body {
 .chart .line-thick {
   stroke-width: 3;
 }
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1.25rem 0 0; border: 1px solid var(--accent); background: var(--surface); }
+.cl-hero + .challenge-callout a { color: var(--accent); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: #ffb733;
+  --student-accent-ink: var(--ink-on-accent);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: #302b21;
+  --student-border: var(--control-border);
+  --student-border-strong: #a3937a;
+  --student-text: var(--text);
+  --student-text-dim: #d8cfbf;
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok-text);
+  --student-ok-bg: var(--ok-bg);
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn-text);
+  --student-warning-bg: var(--warn-bg);
+  --student-alarm: var(--alarm-text);
+  --student-alarm-bg: var(--alarm-bg);
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
 
 /* ---- The end of the page: Further reading, Related demos, the verse -------
    The shared Crypto Lab layout. All three sit in .page-column after #app, so

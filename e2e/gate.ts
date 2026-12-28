@@ -161,7 +161,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // and the beacon is already ticking — so unlike most labs in this fleet there
   // IS content at first paint, and it is moving.
   await expect(page.locator('#exhibits .panel')).toHaveCount(8);
-  await expect(page.locator('.labnav-link')).toHaveCount(8);
+  await expect(page.locator('.labnav-link')).toHaveCount(9);
   await expect(page.locator('.clock-state')).toContainText('ticking every');
 
   // Stop the clock. Every state the drive builds afterwards is one a visitor

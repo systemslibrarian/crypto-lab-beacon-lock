@@ -9,12 +9,13 @@ import { mountOutage } from './ui/outage'
 import { mountAttack } from './ui/attack'
 import { mountScope } from './ui/scope'
 import { state } from './ui/state'
+import { mountBeaconLockChallenge } from './student-challenge'
 
 /**
  * Order follows the story, not the mathematics: the idea, then the thing you
  * came to do, then the clock that makes it work, then the algebra underneath,
  * then how it compares, then how it fails, then how it resists you, then the
- * honest boundary.
+ * honest boundary, and last the Challenge, which asks for all of it.
  */
 const exhibits = document.getElementById('exhibits')
 const navHost = document.getElementById('labnav')
@@ -28,6 +29,10 @@ if (exhibits) {
   mountOutage(exhibits)
   mountAttack(exhibits)
   mountScope(exhibits)
+  const challenge = document.createElement('section')
+  challenge.id = 'challenge'
+  exhibits.append(challenge)
+  mountBeaconLockChallenge(challenge)
 }
 
 // Mounted last: the scroll spy needs every exhibit to exist in the DOM.

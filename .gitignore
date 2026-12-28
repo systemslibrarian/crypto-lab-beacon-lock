@@ -4,3 +4,4 @@ test-results/
 playwright-report/
 .DS_Store
 chat.md
+__pycache__/

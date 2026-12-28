@@ -21,6 +21,7 @@ export const SECTIONS: ReadonlyArray<{ id: string; label: string }> = [
   { id: 'outage', label: 'If the beacon dies' },
   { id: 'attack', label: 'Break it' },
   { id: 'scope', label: 'Scope' },
+  { id: 'challenge', label: 'Challenge' },
 ]
 
 export function mountNav(host: HTMLElement): void {

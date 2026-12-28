@@ -107,6 +107,33 @@ constant-time, and no key material on the page should protect anything you care 
    returns a plaintext.
 8. **Scope, and what this does not prove** — the exact real/simulated boundary, row by row.
 
+A Python **Challenge** follows the exhibits. Students predict which attempts open a locked message.
+
+---
+
+## Challenge: Which Attempts Open the Message?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-beacon-lock/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| the latest round of two beacons, and eight attempts, each with the round of the lock, the signature that is tried and the part that was altered | a list of eight answers: `True` if the attempt opens the message, and `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then makes two fresh beacons, locks every message with the timelock encryption of this page on the real curve, and tries to open it.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It asks whether the signature exists, whether it is for exactly this round and beacon, and whether anything was altered. |
+| The starter, which answers `False` for everything | none | In every game three or four attempts open their message. |
+| A program that accepts a later round too | none | In every game a later signature does not open an earlier lock. |
+| The best guess without the facts | 1 in 126 | The answers are drawn first, and the 126 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The operator holds the secret key and can sign any round early. The game counts that as opened, and the page explains why a real network splits that key.
+
+The rules of the game are in `src/challenge/which-attempts-open.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `beacon-lock-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. The kit uses a toy pairing with no security in place of BLS12-381, because plain Python has no pairing. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ---
 
 ## When to Use It
@@ -196,7 +223,7 @@ npm run dev            # http://localhost:5173
 ```
 
 ```bash
-npm test               # 119 unit tests, incl. the spec, network and interop KATs
+npm test               # the Python kit's tests, then 133 unit tests, incl. the spec, network and interop KATs
 npm run build          # typecheck + production build
 npm run test:a11y      # axe WCAG 2.1 A/AA gate, both themes (needs a build first)
 ```
@@ -205,7 +232,7 @@ npm run test:a11y      # axe WCAG 2.1 A/AA gate, both themes (needs a build firs
 
 ## Build & Verify
 
-**119 unit tests** (Vitest, colocated as `src/**/*.test.ts`), of which the known-answer tests are:
+**133 unit tests** (Vitest, colocated as `src/**/*.test.ts`), of which the known-answer tests are:
 
 | KAT | Count | Source | File |
 |---|---|---|---|
@@ -260,6 +287,13 @@ deploy workflow runs unit tests, the typechecked build and this gate before it w
 **Chart palette.** The three categorical series were validated per theme against the OKLCH
 lightness band, the chroma floor, protan/deutan separation and contrast against that theme's chart
 surface. Adjust them with the validator, not by eye.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ---
 

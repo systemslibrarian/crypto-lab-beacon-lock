@@ -1,0 +1,404 @@
+{
+ "about": "Attempts with answers worked out by hand. The page and the kit both have to reproduce them.",
+ "scenarios": [
+  {
+   "why": "Wrong signatures, and the one right one. North has reached round 7, south has reached round 9.",
+   "latest_round": {
+    "north": 7,
+    "south": 9
+   },
+   "attempts": [
+    {
+     "attempt": "T1",
+     "locked_to": {
+      "beacon": "north",
+      "round": 10
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "north",
+      "round": 6
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T2",
+     "locked_to": {
+      "beacon": "north",
+      "round": 5
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "north",
+      "round": 5
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T3",
+     "locked_to": {
+      "beacon": "north",
+      "round": 5
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "north",
+      "round": 7
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T4",
+     "locked_to": {
+      "beacon": "north",
+      "round": 5
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "south",
+      "round": 5
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T5",
+     "locked_to": {
+      "beacon": "north",
+      "round": 5
+     },
+     "signature": {
+      "from": "forged",
+      "beacon": "north",
+      "round": 5
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T6",
+     "locked_to": {
+      "beacon": "north",
+      "round": 5
+     },
+     "signature": {
+      "from": "identity_point",
+      "beacon": "north",
+      "round": 5
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T7",
+     "locked_to": {
+      "beacon": "south",
+      "round": 8
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "south",
+      "round": 8
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T8",
+     "locked_to": {
+      "beacon": "south",
+      "round": 8
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "north",
+      "round": 8
+     },
+     "altered": "nothing"
+    }
+   ],
+   "opens": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "because": [
+    "Round 6 is not round 10. A genuine signature on another round does not open the lock.",
+    "Round 5 is published, and it is the round of the lock.",
+    "The signature on a later round does not open an earlier lock.",
+    "The round number fits, but another beacon signed it with another key.",
+    "The attacker used its own secret number, not the secret key of north.",
+    "The identity element is not a signature.",
+    "Round 8 is published by south, and it is the round of the lock.",
+    "North has not reached round 8, and it is the wrong beacon."
+   ]
+  },
+  {
+   "why": "The clock and the operator. North has reached round 6, south has reached round 6.",
+   "latest_round": {
+    "north": 6,
+    "south": 6
+   },
+   "attempts": [
+    {
+     "attempt": "T1",
+     "locked_to": {
+      "beacon": "north",
+      "round": 9
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "north",
+      "round": 9
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T2",
+     "locked_to": {
+      "beacon": "north",
+      "round": 9
+     },
+     "signature": {
+      "from": "operator",
+      "beacon": "north",
+      "round": 9
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T3",
+     "locked_to": {
+      "beacon": "north",
+      "round": 9
+     },
+     "signature": {
+      "from": "operator",
+      "beacon": "north",
+      "round": 8
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T4",
+     "locked_to": {
+      "beacon": "north",
+      "round": 9
+     },
+     "signature": {
+      "from": "operator",
+      "beacon": "south",
+      "round": 9
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T5",
+     "locked_to": {
+      "beacon": "south",
+      "round": 6
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "south",
+      "round": 6
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T6",
+     "locked_to": {
+      "beacon": "south",
+      "round": 2
+     },
+     "signature": {
+      "from": "operator",
+      "beacon": "south",
+      "round": 2
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T7",
+     "locked_to": {
+      "beacon": "north",
+      "round": 3
+     },
+     "signature": {
+      "from": "operator",
+      "beacon": "north",
+      "round": 3
+     },
+     "altered": "round_label"
+    },
+    {
+     "attempt": "T8",
+     "locked_to": {
+      "beacon": "north",
+      "round": 1
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "north",
+      "round": 1
+     },
+     "altered": "nothing"
+    }
+   ],
+   "opens": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "because": [
+    "Round 9 is not published yet, so there is no signature to use.",
+    "The operator holds the secret key and can sign round 9 early.",
+    "The operator signed the wrong round.",
+    "The operator of south does not have the key of north.",
+    "Round 6 is the latest round of south, so it is published.",
+    "The operator can also sign a round that is already published.",
+    "The lock opens, but the round label is authenticated data of AES-GCM.",
+    "Round 1 is published, and it is the round of the lock."
+   ]
+  },
+  {
+   "why": "Altered ciphertexts, always with the right signature. North has reached round 8, south has reached round 5.",
+   "latest_round": {
+    "north": 8,
+    "south": 5
+   },
+   "attempts": [
+    {
+     "attempt": "T1",
+     "locked_to": {
+      "beacon": "north",
+      "round": 4
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "north",
+      "round": 4
+     },
+     "altered": "U"
+    },
+    {
+     "attempt": "T2",
+     "locked_to": {
+      "beacon": "north",
+      "round": 4
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "north",
+      "round": 4
+     },
+     "altered": "V"
+    },
+    {
+     "attempt": "T3",
+     "locked_to": {
+      "beacon": "north",
+      "round": 4
+     },
+     "signature": {
+      "from": "operator",
+      "beacon": "north",
+      "round": 4
+     },
+     "altered": "W"
+    },
+    {
+     "attempt": "T4",
+     "locked_to": {
+      "beacon": "south",
+      "round": 3
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "south",
+      "round": 3
+     },
+     "altered": "payload"
+    },
+    {
+     "attempt": "T5",
+     "locked_to": {
+      "beacon": "south",
+      "round": 3
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "south",
+      "round": 3
+     },
+     "altered": "round_label"
+    },
+    {
+     "attempt": "T6",
+     "locked_to": {
+      "beacon": "south",
+      "round": 3
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "south",
+      "round": 3
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T7",
+     "locked_to": {
+      "beacon": "south",
+      "round": 5
+     },
+     "signature": {
+      "from": "beacon",
+      "beacon": "south",
+      "round": 5
+     },
+     "altered": "nothing"
+    },
+    {
+     "attempt": "T8",
+     "locked_to": {
+      "beacon": "north",
+      "round": 8
+     },
+     "signature": {
+      "from": "forged",
+      "beacon": "north",
+      "round": 8
+     },
+     "altered": "W"
+    }
+   ],
+   "opens": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   "because": [
+    "The check of the Fujisaki-Okamoto transform compares U with a value computed from the opened key.",
+    "A changed V gives another sigma, and the check on U fails.",
+    "A changed W gives another key, and the check on U fails.",
+    "The lock opens, but AES-GCM notices the changed payload.",
+    "The lock opens, but the round label is authenticated data of AES-GCM.",
+    "The same signature, and nothing was changed.",
+    "Round 5 is the latest round of south, so it is published.",
+    "The signature is forged and W is changed. One of the two is enough to fail."
+   ]
+  }
+ ]
+}
