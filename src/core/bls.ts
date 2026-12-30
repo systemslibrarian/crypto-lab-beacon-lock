@@ -109,10 +109,11 @@ export function gtEqual(a: GTElement, b: GTElement): boolean {
 /**
  * A uniform scalar in [1, order-1].
  *
- * Rejection sampling, not `mod order`: reducing a 32-byte integer modulo a
- * 255-bit prime is biased toward small scalars, and "it's only a tiny bias" is
- * how nonce-reuse papers start. We draw 48 bytes and reduce, which puts the
- * bias below 2^-128 — the same margin RFC 9380 uses for hash_to_field.
+ * A wide reduction, not a 32-byte `mod order`: reducing a 32-byte integer
+ * modulo a 255-bit prime is biased toward small scalars, and "it's only a tiny
+ * bias" is how nonce-reuse papers start. We draw 48 bytes and reduce, which
+ * puts the bias below 2^-128 — the same margin RFC 9380 uses for
+ * hash_to_field. Only a zero result is drawn again.
  */
 export function randomScalar(): bigint {
   const bytes = new Uint8Array(48)
